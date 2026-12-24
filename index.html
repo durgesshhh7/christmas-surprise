@@ -1,0 +1,751 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Surprise 🎄</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #fff0f4;
+    font-family: 'Trebuchet MS', sans-serif;
+    overflow-x: hidden;
+}
+
+.cat {
+    position: fixed;
+    height: auto;
+    object-fit: contain;
+    z-index: 1;
+    pointer-events: none;
+    animation: catSway 5s ease-in-out infinite;
+    transform-origin: center bottom;
+}
+
+@keyframes catSway {
+    0%, 100% {
+        transform: rotate(-2deg) translateY(0);
+    }
+    50% {
+        transform: rotate(2deg) translateY(-7px);
+    }
+}
+
+.corner-cat {
+    width: clamp(280px, 30vw, 460px);
+    bottom: -10px;
+}
+
+.left-cat { left: -35px; }
+.right-cat {
+    right: -35px;
+    animation-delay: 1.5s;
+}
+
+.window {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 480px;
+    min-height: 380px;
+    margin: 12vh auto;
+    background: #fffaf5;
+    border: 3px solid #e879a5;
+    border-radius: 15px;
+    box-shadow: 8px 8px 0 #f4b6cc;
+    text-align: center;
+    overflow: hidden;
+}
+
+.topbar {
+    background: #e879a5;
+    color: white;
+    padding: 13px;
+    text-align: left;
+}
+
+.topbar span {
+    float: right;
+}
+
+.content {
+    padding: 35px 25px;
+}
+
+h1 {
+    color: #bd426f;
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+p {
+    color: #75515f;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+button {
+    border: none;
+    border-radius: 10px;
+    padding: 14px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+#yes {
+    background: #e879a5;
+    color: white;
+    box-shadow: 0 4px 0 #bd426f;
+}
+
+#no {
+    background: #eee;
+    color: #555;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    min-height: 60px;
+}
+
+#warning {
+    min-height: 42px;
+    margin-top: 20px;
+    color: #bd426f;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#no.moving {
+    position: fixed;
+    z-index: 100;
+    transition: left .25s, top .25s, transform .25s;
+}
+
+#giftPage {
+    display: none;
+}
+
+.gift-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 100px;
+    padding-bottom: 35px;
+    min-height: 280px;
+}
+
+.gift {
+    position: relative;
+    width: 145px;
+    height: 125px;
+    cursor: pointer;
+    animation: giftFloat 2s ease-in-out infinite;
+    z-index: 2;
+}
+
+@keyframes giftFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+.gift-body {
+    position: absolute;
+    top: 30px;
+    width: 145px;
+    height: 95px;
+    background: #e879a5;
+    border-radius: 5px;
+    z-index: 1;
+}
+
+.gift-ribbon {
+    position: absolute;
+    top: 30px;
+    left: 59px;
+    width: 27px;
+    height: 95px;
+    background: #ffe2a9;
+    z-index: 2;
+}
+
+.gift-lid {
+    position: absolute;
+    top: 0;
+    left: -10px;
+    width: 165px;
+    height: 35px;
+    background: #f28bb1;
+    border-radius: 7px;
+    z-index: 4;
+    transform-origin: left center;
+    transition: transform .8s ease;
+}
+
+.gift-bow {
+    position: absolute;
+    top: -28px;
+    left: 50px;
+    font-size: 43px;
+    z-index: 5;
+    transition: transform .8s ease;
+}
+
+.gift.open .gift-lid {
+    transform: translate(-45px, -65px) rotate(-35deg);
+}
+
+.gift.open .gift-bow {
+    transform: translate(-45px, -65px) rotate(-35deg);
+}
+
+/* PAGE 2 CATS */
+
+.page-two-cat {
+    display: none;
+    position: fixed;
+    height: auto;
+    object-fit: contain;
+    z-index: 1;
+    pointer-events: none;
+    animation: catSway 5s ease-in-out infinite;
+    transform-origin: center bottom;
+}
+
+.cat-one {
+    width: clamp(125px, 17vw, 205px);
+    top: 65px;
+    left: 10px;
+}
+
+.cat-two {
+    width: clamp(125px, 17vw, 205px);
+    top: 65px;
+    right: 10px;
+    animation-delay: 1s;
+}
+
+.cat-three {
+    width: clamp(130px, 18vw, 215px);
+    bottom: 0;
+    left: 5px;
+    animation-delay: 2s;
+}
+
+.cat-five {
+    width: clamp(130px, 18vw, 215px);
+    bottom: 0;
+    right: 5px;
+    animation-delay: 1.5s;
+}
+
+.cat-seven {
+    width: clamp(100px, 14vw, 165px);
+    top: 42%;
+    left: 50%;
+    animation-delay: .7s;
+}
+
+/* PHOTO */
+
+.surprise-photo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    background: transparent;
+    border: 2px solid white;
+    border-radius: 9px;
+    box-shadow: 0 4px 12px #d99bb7;
+    cursor: pointer;
+    z-index: 150;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    will-change: transform;
+}
+
+.surprise-photo.pop {
+    visibility: visible;
+    pointer-events: auto;
+    animation: photoFly 2s cubic-bezier(.2,.7,.3,1) forwards;
+}
+
+@keyframes photoFly {
+    0% {
+        opacity: 0;
+        transform:
+        translate(var(--start-x), var(--start-y))
+        scale(.2) rotate(-15deg);
+    }
+
+    20% {
+        opacity: 1;
+        transform:
+        translate(var(--mid-x), var(--mid-y))
+        scale(1.15) rotate(15deg);
+    }
+
+    38% {
+        transform:
+        translate(var(--end-x), calc(var(--end-y) - 30px))
+        scale(1.1) rotate(-12deg);
+    }
+
+    52% {
+        transform:
+        translate(var(--end-x), var(--end-y))
+        scale(.9) rotate(10deg);
+    }
+
+    68% {
+        transform:
+        translate(var(--end-x), calc(var(--end-y) - 15px))
+        scale(1.05) rotate(-5deg);
+    }
+
+    82% {
+        transform:
+        translate(var(--end-x), var(--end-y))
+        scale(.96) rotate(3deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform:
+        translate(var(--end-x), var(--end-y))
+        scale(1) rotate(0deg);
+    }
+}
+
+/* ENLARGED PHOTO */
+
+#photoModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(45,20,35,.9);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+#photoModal img {
+    max-width: 90vw;
+    max-height: 85vh;
+    object-fit: contain;
+    border: 7px solid white;
+    border-radius: 15px;
+    animation: enlarge .35s ease;
+}
+
+@keyframes enlarge {
+    from { transform: scale(.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.close-hint {
+    position: absolute;
+    bottom: 20px;
+    color: white;
+    font-size: 13px;
+}
+
+/* LETTER */
+
+#letter {
+    display: none;
+    background: #fff0f5;
+    border: 2px dashed #e99bb8;
+    border-radius: 12px;
+    padding: 22px;
+    margin-top: 20px;
+    animation: letterAppear .7s ease;
+}
+
+@keyframes letterAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+#letter h2 {
+    color: #bd426f;
+    margin-bottom: 15px;
+    font-size: 23px;
+}
+
+#letter p {
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+@media(max-width:600px) {
+    .corner-cat {
+        width: clamp(145px,38vw,230px);
+        bottom: 0;
+    }
+
+    .left-cat { left: -15px; }
+    .right-cat { right: -15px; }
+
+    .window {
+        margin: 15vh auto;
+    }
+
+    h1 { font-size: 23px; }
+
+    .page-two-cat {
+        width: 105px;
+    }
+
+    .cat-seven {
+        width: 90px;
+    }
+
+    .topbar {
+        font-size: 11px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 CATS -->
+
+<img src="images/cat4.png" class="cat corner-cat left-cat" id="firstCatLeft">
+<img src="images/cat6.png" class="cat corner-cat right-cat" id="firstCatRight">
+
+<div class="window" id="mainWindow">
+
+    <div class="topbar">
+        ● ● ●
+        <span>MERRY CHRISTMAS FROM DUGGU 🎄</span>
+    </div>
+
+    <!-- FIRST PAGE -->
+
+    <div class="content" id="question">
+
+        <h1>🎄 A Little Christmas Question 🎄</h1>
+
+        <p>
+            Hey you! Someone has prepared
+            a little surprise for you.
+            <br><br>
+            Wanna see it? 👀
+        </p>
+
+        <div class="buttons">
+            <button id="yes" onclick="openGiftPage()">YES! 🎁</button>
+            <button id="no" onclick="handleNo()">NO 🙃</button>
+        </div>
+
+        <p id="warning"></p>
+
+        <p style="font-size:11px;margin-top:20px;">
+            THERE IS ONLY ONE CORRECT ANSWER :)
+        </p>
+
+    </div>
+
+    <!-- SECOND PAGE -->
+
+    <div class="content" id="giftPage">
+
+        <h1>A little something for you 🎀</h1>
+
+        <p id="giftText">
+            hehe, knew you'd say yes!
+            <br>
+            Now open your present 👀
+        </p>
+
+        <div class="gift-container">
+
+            <div class="gift" id="giftBox" onclick="handleGiftClick()">
+                <div class="gift-bow">🎀</div>
+                <div class="gift-lid"></div>
+                <div class="gift-body"></div>
+                <div class="gift-ribbon"></div>
+            </div>
+
+        </div>
+
+        <p id="giftHint" style="font-size:13px;">
+            ↑ click the present!
+        </p>
+
+        <div id="letter">
+
+            <h2>Merry Christmas!! 🎄❤️</h2>
+
+            <p>
+                Heyyy!!
+                <br>
+                Just wanted to wish you a very
+                Merry Christmas!!
+            </p>
+
+            <p>
+                I hope your Christmas is full of
+                happiness, good food, stupid jokes
+                and people who make you smile.
+            </p>
+
+            <p>
+                Have fun, eat a lot and enjoy
+                the little things.
+            </p>
+
+            <p>
+                And please take care of yourself,
+                okay? ❤️
+            </p>
+
+            <h2 style="font-size:20px;margin-top:15px;">
+                Have the best Christmas! 🎀
+            </h2>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FIVE CATS ON PAGE 2 -->
+
+<img src="images/cat1.png" class="page-two-cat cat-one" id="catOne">
+<img src="images/cat2.png" class="page-two-cat cat-two" id="catTwo">
+<img src="images/cat3.png" class="page-two-cat cat-three" id="catThree">
+<img src="images/cat5.png" class="page-two-cat cat-five" id="catFive">
+<img src="images/cat7.png" class="page-two-cat cat-seven" id="catSeven">
+
+<!-- PHOTO -->
+
+<img
+    src="images/surprise.png"
+    id="surprisePhoto"
+    class="surprise-photo"
+    onclick="enlargePhoto()"
+    alt="Christmas surprise"
+>
+
+<!-- PHOTO MODAL -->
+
+<div id="photoModal" onclick="closePhoto()">
+
+    <img src="images/surprise.png" alt="Christmas photo">
+
+    <p class="close-hint">
+        click anywhere to go back ✨
+    </p>
+
+</div>
+
+<script>
+
+/* NO BUTTON */
+
+let noClicks = 0;
+
+const noButton = document.getElementById("no");
+const warning = document.getElementById("warning");
+
+function moveNoButton() {
+
+    noButton.classList.add("moving");
+
+    const padding = 15;
+
+    const maxX = window.innerWidth - noButton.offsetWidth - padding;
+    const maxY = window.innerHeight - noButton.offsetHeight - padding;
+
+    const x = padding + Math.random() * Math.max(0, maxX - padding);
+    const y = padding + Math.random() * Math.max(0, maxY - padding);
+
+    noButton.style.left = x + "px";
+    noButton.style.top = y + "px";
+}
+
+function handleNo() {
+
+    noClicks++;
+
+    if (noClicks <= 3) {
+        moveNoButton();
+        return;
+    }
+
+    if (noClicks === 4) {
+        warning.innerText = "Okay seriously, just press YES 😭";
+        return;
+    }
+
+    if (noClicks === 5) {
+        noButton.style.transform = "scale(.85)";
+        warning.innerText = "Santa is watching... 🎅";
+        return;
+    }
+
+    if (noClicks === 6) {
+        noButton.style.transform = "scale(.65)";
+        warning.innerText = "Your gift is in danger now 😭";
+        return;
+    }
+
+    if (noClicks === 7) {
+        noButton.style.transform = "scale(.45)";
+        warning.innerText = "LAST WARNING!! Santa might skip your house 💀";
+        return;
+    }
+
+    noButton.style.transform = "scale(.25)";
+    warning.innerText = "Bro just press YES already 😭❤️";
+}
+
+/* YES BUTTON */
+
+function openGiftPage() {
+
+    document.getElementById("question").style.display = "none";
+
+    // Hide first-page cats
+    document.getElementById("firstCatLeft").style.display = "none";
+    document.getElementById("firstCatRight").style.display = "none";
+
+    // Show second page
+    document.getElementById("giftPage").style.display = "block";
+
+    // Show the remaining five cats
+    document.querySelectorAll(".page-two-cat").forEach(function(cat) {
+        cat.style.display = "block";
+    });
+
+    noButton.style.display = "none";
+}
+
+/* GIFT BOX */
+
+let giftClicks = 0;
+
+function handleGiftClick() {
+
+    giftClicks++;
+
+    const photo = document.getElementById("surprisePhoto");
+    const gift = document.getElementById("giftBox");
+
+    if (giftClicks === 1) {
+
+        // Get the actual screen position of the gift
+
+        const rect = gift.getBoundingClientRect();
+
+        const photoSize = 65;
+
+        // Exact starting point: centre of the gift box
+
+        const startX = rect.left + rect.width / 2 - photoSize / 2;
+        const startY = rect.top + rect.height / 2 - photoSize / 2;
+
+        // Random destination on the visible screen
+
+        const padding = 15;
+
+        const maxX = window.innerWidth - photoSize - padding;
+        const maxY = window.innerHeight - photoSize - padding;
+
+        const endX = padding + Math.random() * Math.max(0, maxX - padding);
+        const endY = padding + Math.random() * Math.max(0, maxY - padding);
+
+        // Flying midpoint
+
+        const midX = (startX + endX) / 2 + (Math.random() - .5) * 140;
+        const midY = Math.min(startY, endY) - 100;
+
+        // Set coordinates
+
+        photo.style.setProperty("--start-x", startX + "px");
+        photo.style.setProperty("--start-y", startY + "px");
+
+        photo.style.setProperty("--mid-x", midX + "px");
+        photo.style.setProperty("--mid-y", midY + "px");
+
+        photo.style.setProperty("--end-x", endX + "px");
+        photo.style.setProperty("--end-y", endY + "px");
+
+        // Restart animation cleanly
+
+        photo.classList.remove("pop");
+        void photo.offsetWidth;
+        photo.classList.add("pop");
+
+        document.getElementById("giftHint").innerText =
+        "hehe, there's more inside... click the box again 🎁";
+
+        return;
+    }
+
+    if (giftClicks === 2) {
+
+        gift.classList.add("open");
+
+        document.getElementById("giftText").innerText =
+        "Okay okay... here's your actual present! 💌";
+
+        document.getElementById("giftHint").style.display = "none";
+
+        setTimeout(function() {
+            document.getElementById("letter").style.display = "block";
+        }, 650);
+
+    }
+}
+
+/* ENLARGE PHOTO */
+
+function enlargePhoto() {
+    document.getElementById("photoModal").style.display = "flex";
+}
+
+/* CLOSE PHOTO */
+
+function closePhoto() {
+
+    document.getElementById("photoModal").style.display = "none";
+
+    const photo = document.getElementById("surprisePhoto");
+
+    photo.classList.remove("pop");
+    photo.style.visibility = "hidden";
+    photo.style.opacity = "0";
+}
+
+</script>
+
+</body>
+</html>
